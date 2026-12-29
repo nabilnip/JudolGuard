@@ -37,7 +37,8 @@ function SingleDetector({ model }: { model: ModelArtifact }) {
   const empty = text.trim() === "";
   const deployedMacroF1 =
     metrics.status === "ready"
-      ? (metrics.data.v6?.v6.golden_held_out.macro_f1 ??
+      ? (metrics.data.v7?.v7.golden_held_out.macro_f1 ??
+        metrics.data.v6?.v6.golden_held_out.macro_f1 ??
         metrics.data.v5?.v5.golden_held_out.macro_f1 ??
         metrics.data.v4?.v4.golden_held_out.macro_f1 ??
         metrics.data.v3?.v3.golden_held_out.macro_f1 ??

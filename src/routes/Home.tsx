@@ -229,7 +229,7 @@ export function Home() {
                   </span>
                 }
                 caption="Selected by CV macro-F1 on training data, never by test score."
-                chip="v6"
+                chip="v7"
                 chipTone="success"
               />
             </>
@@ -287,8 +287,8 @@ export function Home() {
                       : "—"}
                   </span>
                 }
-                caption="Generated date of the artifact set this page is reading, model v6, hashes in the manifest."
-                chip="v6"
+                caption="Generated date of the artifact set this page is reading, model v7, hashes in the manifest."
+                chip="v7"
               />
             </>
           )}
@@ -320,7 +320,7 @@ export function Home() {
           left="Live operational status"
           right={
             manifest.status === "ready"
-              ? `Model loaded · ${manifest.data.deployed_model} · v6`
+              ? `Model loaded · ${manifest.data.deployed_model} · v7`
               : "Model not loaded"
           }
           tone={manifest.status === "ready" ? "success" : "warning"}

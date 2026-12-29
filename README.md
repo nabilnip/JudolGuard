@@ -226,3 +226,13 @@ preprocessing hanya menandai bentuk, tidak memutuskan label).
 Contoh di atas kini promosi, caption bersihnya tetap non-promosi,
 golden held-out macro-F1 0,9696. Rerun:
 `.venv/bin/python -m ml.pipeline.train_v6`.
+
+## Model v7 (29 Desember 2026) — testimoni dan pujian pendek ke brand
+
+Dua false negative: testimoni defensif ("di AMBIL4D itu bukan candu
+bang tapi emang beneran dapat uang", 0,3%) dan pujian pendek ke brand
+("AMBIL4D! TERBEST jepe terus bro!", 6,3%). V7 menambahkan augmentasi
+testimoni promosi dan pujian pendek ke brand
+(`ml/pipeline/augment_v7.py`), diseimbangkan anti-judi dan testimoni /
+pujian legit. Kedua contoh kini promosi, golden held-out macro-F1
+0,9668. Rerun: `.venv/bin/python -m ml.pipeline.train_v7`.

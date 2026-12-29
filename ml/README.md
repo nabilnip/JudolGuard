@@ -89,3 +89,9 @@ sehari-hari (`ml/pipeline/augment_v5.py`), fine-tune dari v4.
 `.venv/bin/python -m ml.pipeline.train_v6` — augmentasi promosi
 tersembunyi di caption (`ml/pipeline/augment_v6.py`) + fitur
 `brandtoken`, fine-tune dari v5.
+
+## Model v7 (29 Des 2026)
+
+`.venv/bin/python -m ml.pipeline.train_v7` — augmentasi testimoni
+promosi + pujian pendek ke brand (`ml/pipeline/augment_v7.py`),
+fine-tune dari v6.
