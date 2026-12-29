@@ -78,3 +78,8 @@ metaforis (`ml/pipeline/augment_v4.py`), vocabulary diperluas dengan
 istilah konteks (bobot/IDF lama dipertahankan), fine-tune dari v3,
 kalibrasi Platt pada OOF caption HF. Laporan:
 `outputs/v4/train_v4_report.json`.
+
+## Model v5 (29 Des 2026)
+
+`.venv/bin/python -m ml.pipeline.train_v5` — augmentasi teks pendek
+sehari-hari (`ml/pipeline/augment_v5.py`), fine-tune dari v4.

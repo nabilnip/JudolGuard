@@ -201,3 +201,14 @@ Platt kini dipasang pada skor out-of-fold baris caption HF saja agar
 probabilitas tidak overconfident. Golden held-out macro-F1 0,9668
 (v3 0,9696), holdout sintetis v3 0,9737, dan contoh sholat di atas kini
 non-promosi. Rerun: `.venv/bin/python -m ml.pipeline.train_v4`.
+
+## Model v5 (29 Desember 2026) — teks pendek sehari-hari
+
+False positive berikutnya: "nasgor semarang gacor" terdeteksi promosi
+100% karena "nasgor" dan "semarang" tidak dikenal model, sehingga
+"gacor" jadi satu-satunya fitur yang dikenal. V5 menambahkan augmentasi
+teks pendek 2–4 token (`ml/pipeline/augment_v5.py`: makanan/kota/benda/
+aktivitas + slang, diseimbangkan promosi pendek brand/situs/depo +
+slang), memperluas vocabulary lagi, fine-tune dari v4, dan kalibrasi
+Platt lebih teregularisasi. Contoh nasgor kini non-promosi; golden
+held-out macro-F1 0,9613. Rerun: `.venv/bin/python -m ml.pipeline.train_v5`.
