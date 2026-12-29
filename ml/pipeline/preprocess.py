@@ -92,8 +92,13 @@ def _leet_token(token: str) -> str:
         return token
     if re.search(r"\d{2,}$", token):  # brand-like trailing digits, keep
         head, tail = re.match(r"^(.*?)(\d{2,})$", token).groups()
-        return "".join(LEET_MAP.get(c, c) for c in head) + tail
-    return "".join(LEET_MAP.get(c, c) for c in token)
+        mapped = "".join(LEET_MAP.get(c, c) for c in head) + tail
+    else:
+        mapped = "".join(LEET_MAP.get(c, c) for c in token)
+    # Alphanumeric token feature: the model learns its weight from
+    # labelled data (brand-like tokens vs legit iphone15/kelas12);
+    # preprocessing only marks the form, never decides a label.
+    return mapped + " brandtoken"
 
 
 def preprocess(text: str, profile: str = "P-min") -> str:

@@ -1,1 +1,211 @@
-{"schema_version": 1, "generated_at": "2026-12-29T07:16:06+00:00", "dataset": {"sources": ["hf:0xRafie/indonesian-gambling-multimodal-dataset@10483c397731af78bb4cb6ef4444bb3386c7e956", "upload:JudolGuardData"], "hf_revision": "10483c397731af78bb4cb6ef4444bb3386c7e956", "n_raw": 10028, "n_clean": 9628, "label_counts_clean": {"0": 5759, "1": 3869}, "source_x_label_clean": {"hf": {"0": 2759, "1": 1869}, "upload": {"0": 3000, "1": 2000}}, "license_note": "HF cc-by-nc-4.0 metadata / CC BY 4.0 README text; cite both, academic use, attribution Ekaputra (2026)"}, "deployed_model": "linear_svm", "deployed_params": {"C": 1.0, "class_weight": "balanced", "features": "word", "char_weight": null, "finetune": {"init": "model v4 weights, vocabulary expanded with context terms (old IDF/coef preserved, new coef 0)", "loss": "anchored SGD hinge", "eta0": 0.005, "anchor": 0.1, "epochs": 10, "seed": 42, "training_rows": 28606, "corpus": {"hf_clean_excl_golden": 4606, "augmentation_v2": 6000, "augmentation_v3": 8000, "augmentation_v4": 3000, "augmentation_v5": 7000}, "note": "judol-guard.zip patterns enter only as labelled training augmentation; no keyword/regex classifier at inference."}}, "comparison_model": {"model_name": "multinomial_nb", "params": {"alpha": 0.01, "fit_prior": false}, "file": "nb_model.json", "deployed": false}, "preprocessing_profile": "P-full", "tfidf": {"config": "T2", "ngram_range": [1, 2], "min_df": 2, "max_features": 30000, "sublinear_tf": true, "vocab_size": 26028, "char_vocab_size": 0, "vocab_total": 26028}, "selection_rule": "Step 1 highest CV macro-F1: linear_svm 0.9813 +/- 0.0033. Step 2 tie pool (within 0.5pt or one std of best): linear_svm (0.9813, recall 0.9706), random_forest (0.9803, recall 0.9609), multinomial_nb (0.9774, recall 0.9612). Step 2 tie-break by CV recall class 1: linear_svm recall 0.9706. Step 4 deployability (D-005): linear_svm exports trivially to JSON (linear/NB weights).", "environment": {"python": "3.12.3", "scikit_learn": "1.10.0", "xgboost": "3.5.0", "pandas": "3.1.2", "numpy": "2.5.5", "node": "24.22.1", "seed": 42}, "verification": {"sample_n": 50, "svm_max_abs_diff": 4.440892098500626e-16, "nb_log_odds_max_abs_diff": 3.197442310920451e-14, "vocab_and_idf_identical_between_models": true, "vocab_size": 16784}, "sizes": {"model.json": {"bytes": 1344108, "gzip_bytes": 313156}, "nb_model.json": {"bytes": 1260671, "gzip_bytes": 256973}, "golden_tests.json": {"bytes": 383554, "gzip_bytes": 78343}, "metrics.json": {"bytes": 30830, "gzip_bytes": 4621}, "experiments.json": {"bytes": 33834, "gzip_bytes": 4473}, "dataset_stats.json": {"bytes": 49386, "gzip_bytes": 5307}, "error_analysis.json": {"bytes": 3833, "gzip_bytes": 1243}}, "detector_gzip_bytes": 570129, "files": {"model.json": {"sha256": "151aa887a0ffc333b19497f2867259f9da0edd7c5012409a3dec60af6725e224", "bytes": 1344108, "gzip_bytes": 313156}, "nb_model.json": {"sha256": "83257fda98652e96bb5057fb1703f240d6f7966cefd98fc84f4f083fc74c2680", "bytes": 1260671, "gzip_bytes": 256973}, "golden_tests.json": {"sha256": "4982557d33bab71ae437867d080ecf2d9168fd2ef396cbe38fcece836be43198", "bytes": 383554, "gzip_bytes": 78343}, "metrics.json": {"sha256": "43120f7b1bd3ec621a2c145d25ef0a04c6ae9f6c26c99afc738c1756cef0b11f", "bytes": 30830, "gzip_bytes": 4621}, "experiments.json": {"sha256": "a52ff3e4fa96c2755aee85f6024f185b34249c8d22ee14e4cc3ddeeecc43b746", "bytes": 33834, "gzip_bytes": 4473}, "dataset_stats.json": {"sha256": "4e8d6f965986559ae17c8de2e0015ee2ff02c60393046507456b9752b5df02fa", "bytes": 49386, "gzip_bytes": 5307}, "error_analysis.json": {"sha256": "6ba4bb3baf3bb3e70c67756ca3b0fc4bf1a01765fc3f5e5b17e745c60df99dc0", "bytes": 3833, "gzip_bytes": 1243}}, "note": "manifest.json tidak mencantumkan hash dirinya sendiri. Model v5 (2026-12-29): short everyday-text hard negatives trained in as augmentation + fine-tune of v4; no rule-based layer. golden_tests.json hanya untuk parity test.", "model_version": "v5", "calibration": {"method": "platt_sigmoid", "a": 4.19265562694705, "b": 0.5587894592189698, "trained_on": "out-of-fold decision scores, HF-caption rows of v5 corpus", "note": "probability = sigmoid(a * model_score + b); calibrated promotion probability, not accuracy"}, "augmentation_v2": {"note": "Synthetic short-text augmentation added to TRAINING side only in model v2; original clean dataset counts above unchanged.", "augmentation_rows": 6000, "augmentation_per_class": 3000, "holdout_rows": 1200, "brand_policy": "random syllable combinations + 2-4 digits, invented per row; no real site names, no brand list", "train_seed": 20261227, "holdout_seed": 777001}, "augmentation_v3": {"note": "Synthetic pattern augmentation added to TRAINING side only in model v3; original clean dataset counts unchanged.", "augmentation_rows": 8000, "augmentation_per_class": 4000, "holdout_rows": 1600, "train_seed": 20261229, "holdout_seed": 777003}, "augmentation_v4": {"note": "Metaphorical-slang hard-negative augmentation added to TRAINING side only in model v4; original clean dataset counts unchanged.", "augmentation_rows": 3000, "augmentation_per_class": 1500, "holdout_rows": 1200, "train_seed": 20261230, "holdout_seed": 777004}, "augmentation_v5": {"note": "Short everyday-text augmentation added to TRAINING side only in model v5; original clean dataset counts unchanged.", "augmentation_rows": 7000, "augmentation_per_class": 3500, "holdout_rows": 1000, "train_seed": 20261231, "holdout_seed": 777005}}
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-29T07:41:11+00:00",
+  "dataset": {
+    "sources": [
+      "hf:0xRafie/indonesian-gambling-multimodal-dataset@10483c397731af78bb4cb6ef4444bb3386c7e956",
+      "upload:JudolGuardData"
+    ],
+    "hf_revision": "10483c397731af78bb4cb6ef4444bb3386c7e956",
+    "n_raw": 10028,
+    "n_clean": 9628,
+    "label_counts_clean": {
+      "0": 5759,
+      "1": 3869
+    },
+    "source_x_label_clean": {
+      "hf": {
+        "0": 2759,
+        "1": 1869
+      },
+      "upload": {
+        "0": 3000,
+        "1": 2000
+      }
+    },
+    "license_note": "HF cc-by-nc-4.0 metadata / CC BY 4.0 README text; cite both, academic use, attribution Ekaputra (2026)"
+  },
+  "deployed_model": "linear_svm",
+  "deployed_params": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "features": "word",
+    "char_weight": null,
+    "finetune": {
+      "init": "model v5 weights, vocabulary expanded with context terms (old IDF/coef preserved, new coef 0)",
+      "loss": "anchored SGD hinge",
+      "eta0": 0.005,
+      "anchor": 0.1,
+      "epochs": 10,
+      "seed": 42,
+      "training_rows": 34606,
+      "corpus": {
+        "hf_clean_excl_golden": 4606,
+        "augmentation_v2": 6000,
+        "augmentation_v3": 8000,
+        "augmentation_v4": 3000,
+        "augmentation_v5": 7000,
+        "augmentation_v6": 6000
+      },
+      "note": "judol-guard.zip patterns enter only as labelled training augmentation; no keyword/regex classifier at inference."
+    }
+  },
+  "comparison_model": {
+    "model_name": "multinomial_nb",
+    "params": {
+      "alpha": 0.01,
+      "fit_prior": false
+    },
+    "file": "nb_model.json",
+    "deployed": false
+  },
+  "preprocessing_profile": "P-full",
+  "tfidf": {
+    "config": "T2",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 30000,
+    "sublinear_tf": true,
+    "vocab_size": 30568,
+    "char_vocab_size": 0,
+    "vocab_total": 30568
+  },
+  "selection_rule": "Step 1 highest CV macro-F1: linear_svm 0.9813 +/- 0.0033. Step 2 tie pool (within 0.5pt or one std of best): linear_svm (0.9813, recall 0.9706), random_forest (0.9803, recall 0.9609), multinomial_nb (0.9774, recall 0.9612). Step 2 tie-break by CV recall class 1: linear_svm recall 0.9706. Step 4 deployability (D-005): linear_svm exports trivially to JSON (linear/NB weights).",
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "node": "24.22.1",
+    "seed": 42
+  },
+  "verification": {
+    "sample_n": 50,
+    "svm_max_abs_diff": 4.440892098500626e-16,
+    "nb_log_odds_max_abs_diff": 3.197442310920451e-14,
+    "vocab_and_idf_identical_between_models": true,
+    "vocab_size": 16784
+  },
+  "sizes": {
+    "model.json": {
+      "bytes": 1619845,
+      "gzip_bytes": 375336
+    },
+    "nb_model.json": {
+      "bytes": 1260671,
+      "gzip_bytes": 256973
+    },
+    "golden_tests.json": {
+      "bytes": 395276,
+      "gzip_bytes": 79974
+    },
+    "metrics.json": {
+      "bytes": 39923,
+      "gzip_bytes": 5511
+    },
+    "experiments.json": {
+      "bytes": 33834,
+      "gzip_bytes": 4473
+    },
+    "dataset_stats.json": {
+      "bytes": 49663,
+      "gzip_bytes": 5344
+    },
+    "error_analysis.json": {
+      "bytes": 3572,
+      "gzip_bytes": 1209
+    }
+  },
+  "detector_gzip_bytes": 632309,
+  "files": {
+    "model.json": {
+      "sha256": "0b599f05c549a689a6f66ba79e173841576202a4ca3b925ec99b751ca5c43f93",
+      "bytes": 1619845,
+      "gzip_bytes": 375336
+    },
+    "nb_model.json": {
+      "sha256": "83257fda98652e96bb5057fb1703f240d6f7966cefd98fc84f4f083fc74c2680",
+      "bytes": 1260671,
+      "gzip_bytes": 256973
+    },
+    "golden_tests.json": {
+      "sha256": "4556bbee9a41ab16fb972e0501e8fee281b85d3be86431c9a1f168d51b385155",
+      "bytes": 395275,
+      "gzip_bytes": 80031
+    },
+    "metrics.json": {
+      "sha256": "4ab5c2ed6ce41d2311717b45dcc84e1332f42af8f5787c9fdd4c986800a86e6a",
+      "bytes": 39923,
+      "gzip_bytes": 5511
+    },
+    "experiments.json": {
+      "sha256": "a52ff3e4fa96c2755aee85f6024f185b34249c8d22ee14e4cc3ddeeecc43b746",
+      "bytes": 33834,
+      "gzip_bytes": 4473
+    },
+    "dataset_stats.json": {
+      "sha256": "a1e58f7930578ba0078d247ddee752f3e88f03bfa2b2ca42ef079879807ccbc8",
+      "bytes": 49663,
+      "gzip_bytes": 5344
+    },
+    "error_analysis.json": {
+      "sha256": "4c4d1e3cb34fbeed67e39a7e23925dc8932356b081128e69f777bcc340514ac9",
+      "bytes": 3572,
+      "gzip_bytes": 1209
+    }
+  },
+  "note": "manifest.json tidak mencantumkan hash dirinya sendiri. Model v6 (2026-12-29): hidden-promo caption examples trained in as augmentation + fine-tune of v5; no rule-based layer. golden_tests.json hanya untuk parity test.",
+  "model_version": "v6",
+  "calibration": {
+    "method": "platt_sigmoid",
+    "a": 4.177043637460275,
+    "b": -0.10837352050446027,
+    "trained_on": "out-of-fold decision scores, HF-caption rows of v6 corpus",
+    "note": "probability = sigmoid(a * model_score + b); calibrated promotion probability, not accuracy"
+  },
+  "augmentation_v2": {
+    "note": "Synthetic short-text augmentation added to TRAINING side only in model v2; original clean dataset counts above unchanged.",
+    "augmentation_rows": 6000,
+    "augmentation_per_class": 3000,
+    "holdout_rows": 1200,
+    "brand_policy": "random syllable combinations + 2-4 digits, invented per row; no real site names, no brand list",
+    "train_seed": 20261227,
+    "holdout_seed": 777001
+  },
+  "augmentation_v3": {
+    "note": "Synthetic pattern augmentation added to TRAINING side only in model v3; original clean dataset counts unchanged.",
+    "augmentation_rows": 8000,
+    "augmentation_per_class": 4000,
+    "holdout_rows": 1600,
+    "train_seed": 20261229,
+    "holdout_seed": 777003
+  },
+  "augmentation_v4": {
+    "note": "Metaphorical-slang hard-negative augmentation added to TRAINING side only in model v4; original clean dataset counts unchanged.",
+    "augmentation_rows": 3000,
+    "augmentation_per_class": 1500,
+    "holdout_rows": 1200,
+    "train_seed": 20261230,
+    "holdout_seed": 777004
+  },
+  "augmentation_v5": {
+    "note": "Short everyday-text augmentation added to TRAINING side only in model v5; original clean dataset counts unchanged.",
+    "augmentation_rows": 7000,
+    "augmentation_per_class": 3500,
+    "holdout_rows": 1000,
+    "train_seed": 20261231,
+    "holdout_seed": 777005
+  },
+  "augmentation_v6": {
+    "note": "Hidden-promo-caption augmentation added to TRAINING side only in model v6; original clean dataset counts unchanged.",
+    "augmentation_rows": 6000,
+    "augmentation_per_class": 3000,
+    "holdout_rows": 1000,
+    "train_seed": 20270101,
+    "holdout_seed": 777006
+  }
+}

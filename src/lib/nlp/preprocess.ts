@@ -75,11 +75,11 @@ function leetToken(token: string, leetMap: Record<string, string>): string {
   if (!HAS_DIGIT_RE.test(token) || !HAS_ALPHA_RE.test(token)) return token;
   if (AMOUNT_RE.test(token)) return token;
   const trailing = TRAILING_DIGITS_RE.exec(token);
-  if (trailing) {
-    // Brand-like trailing digits are kept, head is leet-mapped.
-    return mapChars(trailing[1], leetMap) + trailing[2];
-  }
-  return mapChars(token, leetMap);
+  const mapped = trailing
+    ? mapChars(trailing[1], leetMap) + trailing[2]
+    : mapChars(token, leetMap);
+  // Alphanumeric token feature; weight is learned, form only marked.
+  return mapped + " brandtoken";
 }
 
 function stripPunct(w: string): string {

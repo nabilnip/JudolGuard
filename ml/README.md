@@ -83,3 +83,9 @@ kalibrasi Platt pada OOF caption HF. Laporan:
 
 `.venv/bin/python -m ml.pipeline.train_v5` — augmentasi teks pendek
 sehari-hari (`ml/pipeline/augment_v5.py`), fine-tune dari v4.
+
+## Model v6 (29 Des 2026)
+
+`.venv/bin/python -m ml.pipeline.train_v6` — augmentasi promosi
+tersembunyi di caption (`ml/pipeline/augment_v6.py`) + fitur
+`brandtoken`, fine-tune dari v5.

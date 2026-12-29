@@ -60,7 +60,7 @@ describe("preprocess (WF-05)", () => {
   });
 
   it("maps leet but preserves amounts", () => {
-    expect(preprocess("m0d4l 100rb", CFG)).toBe("modal 100rb");
+    expect(preprocess("m0d4l 100rb", CFG)).toBe("modal brandtoken 100rb");
   });
 
   it("maps homoglyphs and unicode fonts via NFKC", () => {

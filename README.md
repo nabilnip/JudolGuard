@@ -212,3 +212,17 @@ aktivitas + slang, diseimbangkan promosi pendek brand/situs/depo +
 slang), memperluas vocabulary lagi, fine-tune dari v4, dan kalibrasi
 Platt lebih teregularisasi. Contoh nasgor kini non-promosi; golden
 held-out macro-F1 0,9613. Rerun: `.venv/bin/python -m ml.pipeline.train_v5`.
+
+## Model v6 (29 Desember 2026) — promosi tersembunyi di caption bersih
+
+False negative: caption motivasi yang diakhiri "GOOGLE AJA ambil4d"
+terdeteksi non-promosi 8,4% karena teks bersih yang panjang
+mengencerkan token brand+angka. V6 menambahkan augmentasi ekor promosi
+di caption bersih vs caption bersih dengan pencarian legit
+(`ml/pipeline/augment_v6.py`), plus fitur bentuk token alfanumerik
+`brandtoken` di preprocessing (bobotnya dipelajari model dari data
+berlabel, termasuk hard negative legit seperti iphone15/kelas12;
+preprocessing hanya menandai bentuk, tidak memutuskan label).
+Contoh di atas kini promosi, caption bersihnya tetap non-promosi,
+golden held-out macro-F1 0,9696. Rerun:
+`.venv/bin/python -m ml.pipeline.train_v6`.
