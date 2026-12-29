@@ -70,3 +70,11 @@ atau threshold manual saat inference. Dataset upload mentah tidak ada di
 repo, jadi ini bukan retrain dari nol; golden held-out dikeluarkan dari
 training dan dipakai sebagai pembanding. Laporan:
 `outputs/v3/train_v3_report.json`.
+
+## Model v4 (29 Des 2026)
+
+`.venv/bin/python -m ml.pipeline.train_v4` — hard negative slang
+metaforis (`ml/pipeline/augment_v4.py`), vocabulary diperluas dengan
+istilah konteks (bobot/IDF lama dipertahankan), fine-tune dari v3,
+kalibrasi Platt pada OOF caption HF. Laporan:
+`outputs/v4/train_v4_report.json`.

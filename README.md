@@ -186,3 +186,18 @@ augmentasi muncul di semua fold.
 
 Rerun: `.venv/bin/python -m ml.pipeline.train_v3`
 (butuh `scikit-learn pandas numpy`).
+
+## Model v4 (29 Desember 2026) — slang metaforis bukan promosi
+
+False positive yang dilaporkan pengguna: "ayo sholat, pahalanya gacor"
+terdeteksi promosi 99,9% karena kata "gacor" mendominasi dan konteks
+religiusnya tidak dikenal model. V4 menambahkan augmentasi hard negative
+slang metaforis (`ml/pipeline/augment_v4.py`: konteks ibadah, rezeki,
+dagangan, panen, sekolah, olahraga) diseimbangkan promosi berkonteks
+situs/depo/bonus/CTA, memperluas vocabulary dengan istilah konteks yang
+belum pernah dilihat v3 (bobot/IDF lama dipertahankan persis, istilah
+baru mulai dari koefisien 0), lalu fine-tune dari bobot v3. Kalibrasi
+Platt kini dipasang pada skor out-of-fold baris caption HF saja agar
+probabilitas tidak overconfident. Golden held-out macro-F1 0,9668
+(v3 0,9696), holdout sintetis v3 0,9737, dan contoh sholat di atas kini
+non-promosi. Rerun: `.venv/bin/python -m ml.pipeline.train_v4`.

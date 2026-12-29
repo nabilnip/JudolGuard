@@ -156,6 +156,14 @@ export const metricsSchema = z.looseObject({
       }),
     })
     .optional(),
+  v4: z
+    .looseObject({
+      v4: z.looseObject({
+        golden_held_out: z.looseObject({ macro_f1: z.number() }),
+        synthetic_holdout_v4: z.looseObject({ macro_f1: z.number() }),
+      }),
+    })
+    .optional(),
   models: z
     .array(
       z.looseObject({

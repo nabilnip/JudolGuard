@@ -41,7 +41,7 @@ const PIPELINE = [
   {
     step: "Browser inference",
     detail:
-      "Prediction runs entirely on this device with the trained model only — no keyword list, regex classifier, or manual score threshold at inference. Text never leaves the browser, and a missing or invalid model artifact disables prediction instead of falling back to a heuristic. Model v3 additionally trained on augmentation built from the standalone judol-guard.zip patterns (promotional contexts plus hard negatives), fine-tuning the v2 weights.",
+      "Prediction runs entirely on this device with the trained model only — no keyword list, regex classifier, or manual score threshold at inference. Text never leaves the browser, and a missing or invalid model artifact disables prediction instead of falling back to a heuristic. Model v4 additionally trained on augmentation built from the standalone judol-guard.zip patterns (promotional contexts plus hard negatives), fine-tuning the v3 weights with metaphorical-slang hard negatives (e.g. religious/everyday uses of gacor).",
   },
 ];
 
@@ -52,7 +52,7 @@ const LIMITATIONS = [
   "Generalization drops on distributions the model has not seen: unseen platform, unseen templates, and cross-source transfer all score well below the headline test figure (see Experiments, Exp 4).",
   "Short or brand-only texts carry almost no signal and are the most common misses; very short inputs are flagged as unreliable in the Detector.",
   "Template-generated texts are synthetic. A perfect score on that subset does not prove real-world performance.",
-  "Model v3 shows a calibrated promotion probability (Platt scaling fit on out-of-fold training scores) beside the raw SVM margin. The percentage is a per-text probability estimate, not accuracy, and calibration quality (Brier/ECE) is reported with the model.",
+  "Model v4 shows a calibrated promotion probability (Platt scaling fit on out-of-fold training scores) beside the raw SVM margin. The percentage is a per-text probability estimate, not accuracy, and calibration quality (Brier/ECE) is reported with the model.",
 ];
 
 function AboutBody({ manifest }: { manifest: Manifest }) {
